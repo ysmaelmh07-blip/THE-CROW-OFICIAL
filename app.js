@@ -168,11 +168,10 @@ const boxes={};for(const k of["team",uid])listen("consejos/"+k,v=>{boxes[k]=rows
 
 route();
 try{
-// Firebase Hosting entrega la configuración del proyecto en esta ruta
-const res=await fetch("/__/firebase/init.json");if(!res.ok)throw new Error("sin configuración");
-const app=initializeApp({...await res.json(),databaseURL:"https://tcorganizacion-default-rtdb.firebaseio.com"});
+// Configuración pública de la app web (quien protege los datos son las reglas)
+const app=initializeApp({apiKey:"AIzaSyDmTcuYV4HDjFbYLW5MXTe_XQMVN3TzhKY",authDomain:"tcorganizacion.firebaseapp.com",projectId:"tcorganizacion",databaseURL:"https://tcorganizacion-default-rtdb.firebaseio.com"});
 const auth=getAuth(app);db=getDatabase(app);
-$("entrar").onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(()=>say("No se pudo iniciar sesión."));
+$("entrar").onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>say("No se pudo iniciar sesión ("+e.code+")."));
 $("salir").onclick=()=>signOut(auth);
 let offMe=null;
 onAuthStateChanged(auth,user=>{offMe?.();offMe=null;stop();uid=user?.uid||null;myself=null;canEdit=asPlayer=false;
@@ -192,4 +191,4 @@ if(await run(()=>update(ref(db,"miembros/"+uid),d))){meDirty=false;fillMe();say(
 $("fMine").onsubmit=async e=>{e.preventDefault();
 const d={uid,por:"jugador",fecha:$("sFecha").value,kills:Number($("sKills").value),dano:Number($("sDano").value),puesto:Number($("sPuesto").value)||null};
 if(await run(()=>set(push(ref(db,"partidas/"+uid)),d))){$("sKills").value=$("sDano").value=$("sPuesto").value="";say("Partida guardada.")}};
-}catch{say("Falta publicar en Firebase Hosting con una app web registrada. Mira el README.")}
+}catch{say("No se pudo conectar con Firebase. Recarga la página.")}
