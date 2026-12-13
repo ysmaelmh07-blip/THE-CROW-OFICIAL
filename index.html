@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE CROW</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Saira:wght@400;500;600&display=swap">
+<style>
+body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+*{box-sizing:border-box}
+/* Sala de escuadra: cabecera con corte rojo, pestañas por rol, 4 puestos */
+:root{--bg:#0d0b0d;--panel:#171317;--line:#322a30;--fg:#f1ecee;--mute:#a2969d;--red:#e0202f;--ok:#4cc38a;--warn:#e8b44a;--bad:#ff6b6b;color-scheme:dark;
+--head:"Saira Condensed","Arial Narrow",sans-serif;--body:"Saira",system-ui,sans-serif}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 var(--body)}
+.wrap{max-width:860px;margin:0 auto;padding-block:0 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;padding:28px 0 16px;border-bottom:4px solid var(--red)}
+header::after{content:"";position:absolute;right:-30px;top:-20px;bottom:-20px;width:90px;background:var(--red);opacity:.18;transform:skewX(-20deg);pointer-events:none}
+h1{font:800 clamp(3rem,15vw,5.5rem)/.85 var(--head);margin:0}
+h1 span{color:var(--red)}
+h2{font:800 1.5rem var(--head);margin:28px 0 10px;text-transform:uppercase;letter-spacing:.04em}
+.sub,.meta{color:var(--mute);font-size:13px;margin:4px 0 0}
+#vistaBtn{position:relative;z-index:1}
+nav{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line)}
+nav a{font:600 1.1rem var(--head);text-transform:uppercase;color:var(--mute);text-decoration:none;padding:12px;border-bottom:3px solid transparent;white-space:nowrap}
+nav a[aria-current]{color:var(--fg);border-color:var(--red)}
+form,.box{background:var(--panel);border:1px solid var(--line);padding:14px;display:grid;gap:10px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+label{display:grid;gap:4px;color:var(--mute);font-size:13px;min-width:0}
+input,select,textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);padding:8px 10px;width:100%;box-sizing:border-box;min-width:0}
+textarea{min-height:72px;resize:vertical}
+button{font:600 14px var(--body);background:var(--red);color:#fff;border:0;padding:9px 16px;cursor:pointer;justify-self:start}
+button.alt{background:var(--bg);color:var(--fg);border:1px solid var(--line)}
+:focus-visible{outline:2px solid var(--warn);outline-offset:2px}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+li>div{min-width:0;overflow-wrap:anywhere}
+.nick{font:600 1.25rem var(--head)}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+.acts button{padding:5px 10px;font-size:13px}
+.marks button{background:transparent;border:1px solid var(--line);color:var(--mute);min-width:38px}
+.marks button[aria-pressed=true]{color:#0d0b0d;border-color:transparent}
+.marks [data-v=P][aria-pressed=true]{background:var(--ok)}
+.marks [data-v=T][aria-pressed=true]{background:var(--warn)}
+.marks [data-v=F][aria-pressed=true]{background:var(--bad)}
+.marks [data-v=J][aria-pressed=true]{background:var(--mute)}
+.big{font:800 1.8rem var(--head);font-variant-numeric:tabular-nums}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.slot{background:var(--panel);border-top:3px solid var(--red);padding:10px 12px;min-width:0;overflow-wrap:anywhere}
+.slot.free{border-top:3px dashed var(--mute);color:var(--mute)}
+.slot b{display:block;font:800 1.5rem/1.2 var(--head)}
+@media(max-width:560px){.slots{grid-template-columns:repeat(2,1fr)}}
+.checks{display:flex;flex-wrap:wrap;gap:6px 18px}
+.checks label{display:flex;align-items:center;gap:6px;color:var(--fg);font-size:15px}
+.checks input{width:auto}
+dl{margin:0;display:grid;gap:12px}
+dt{color:var(--red);font:600 1rem var(--head);text-transform:uppercase}
+dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.empty{color:var(--mute)}
+.warn{color:var(--warn)}
+#msg{color:var(--warn);min-height:1.5em;margin:10px 0 0}
+body:not(.mod) .edit{display:none!important}
+body.mod .player{display:none!important}
+#acceso h2{margin-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div><h1>THE <span>CROW</span></h1><p class="sub" id="who">Panel del team de Free Fire</p></div>
+<div class="acts"><button class="alt" id="vistaBtn" hidden>Ver como jugador</button><button class="alt" id="salir" hidden>Salir</button></div></header>
+<nav id="nav"></nav>
+<p id="msg" role="status">Conectando…</p>
+<div id="acceso" hidden>
+<div id="login" hidden><h2>Entra al nido</h2><p>Usa tu cuenta de Google para ver el panel del team.</p><button id="entrar">Entrar con Google</button></div>
+<form id="fJoin" hidden><h2>Pide unirte</h2><div class="cols">
+<label for="jNick">Tu nick en Free Fire<input id="jNick" required maxlength="30"></label>
+<label for="jRol">Tu rol<select id="jRol"><option>Rusher</option><option>Support</option><option>Sniper</option><option>IGL</option></select></label>
+<label for="jRango">Tu rango<select id="jRango"><option>Diamante</option><option>Heroico</option><option>Maestro</option><option>Gran Maestro</option></select></label>
+<label for="jFfid">ID de Free Fire<input id="jFfid" inputmode="numeric" pattern="[0-9]{6,15}" maxlength="15" required></label>
+<label for="jNivel">Nivel<input type="number" id="jNivel" min="1" max="100" required></label>
+<label for="jRol2">Segundo rol<select id="jRol2"><option value="">Ninguno</option><option>Rusher</option><option>Support</option><option>Sniper</option><option>IGL</option></select></label>
+<label for="jHorario">¿A qué hora puedes jugar?<input id="jHorario" maxlength="60" placeholder="Ej.: lunes a viernes, 7 a 9 pm"></label>
+</div><button>Enviar solicitud</button></form>
+<p id="espera" hidden>Tu solicitud está enviada. Un moderador tiene que aprobarte.</p>
+</div>
+
+<section id="v-inicio">
+<h2>Escuadra principal</h2>
+<div class="slots" id="slots"></div>
+<p class="meta" id="resumen"></p>
+<h2>Información</h2>
+<div class="box"><dl id="info"></dl></div>
+<button class="alt edit" id="editInfo" style="margin-top:10px">Editar información</button>
+<form id="fInfo" class="edit" hidden></form>
+</section>
+
+<section id="v-ficha" hidden>
+<h2>Mis datos</h2>
+<form id="fMe"><div class="cols">
+<label for="yNick">Nick<input id="yNick" required maxlength="30"></label>
+<label for="yRol">Rol principal<select id="yRol"><option>Rusher</option><option>Support</option><option>Sniper</option><option>IGL</option></select></label>
+<label for="yRango">Rango<select id="yRango"><option>Diamante</option><option>Heroico</option><option>Maestro</option><option>Gran Maestro</option></select></label>
+<label for="yFfid">ID de Free Fire<input id="yFfid" inputmode="numeric" pattern="[0-9]{6,15}" maxlength="15" required></label>
+<label for="yNivel">Nivel<input type="number" id="yNivel" min="1" max="100" required></label>
+<label for="yRol2">Segundo rol<select id="yRol2"><option value="">Ninguno</option><option>Rusher</option><option>Support</option><option>Sniper</option><option>IGL</option></select></label>
+<label for="yHorario">¿A qué hora puedes jugar?<input id="yHorario" maxlength="60" placeholder="Ej.: lunes a viernes, 7 a 9 pm"></label>
+</div><button>Guardar mis datos</button></form>
+<h2>Anotar mi partida</h2>
+<form id="fMine"><div class="cols">
+<label for="sFecha">Fecha<input type="date" id="sFecha" required></label>
+<label for="sKills">Kills<input type="number" id="sKills" min="0" max="60" required></label>
+<label for="sDano">Daño<input type="number" id="sDano" min="0" max="30000" required></label>
+<label for="sPuesto">Puesto (1 a 12, opcional)<input type="number" id="sPuesto" min="1" max="12"></label>
+</div><button>Guardar partida</button></form>
+<h2>Mi rendimiento</h2>
+<ul id="ficha"></ul>
+<h2>Mis partidas</h2>
+<ul id="mine"></ul>
+</section>
+
+<section id="v-jugadores" hidden>
+<h2>Plantilla</h2>
+<ul id="requests" class="edit"></ul>
+<ul id="players"></ul>
+<div class="edit">
+<form id="fPlayer" hidden>
+<h2 id="pTitle">Editar jugador</h2>
+<div class="cols">
+<label for="pNick">Nick<input id="pNick" required maxlength="30"></label>
+<label for="pRol">Rol<select id="pRol"><option>Rusher</option><option>Support</option><option>Sniper</option><option>IGL</option></select></label>
+<label for="pRango">Rango<select id="pRango"><option>Diamante</option><option>Heroico</option><option>Maestro</option><option>Gran Maestro</option></select></label>
+<label for="pEstado">Estado<select id="pEstado"><option>Titular</option><option>Suplente</option><option>A prueba</option></select></label>
+<label for="pAcceso">Acceso<select id="pAcceso"><option value="jugador">Jugador</option><option value="mod">Moderador</option></select></label>
+</div>
+<div class="acts"><button>Guardar jugador</button><button type="button" class="alt" id="pCancel">Cancelar</button></div>
+</form>
+</div>
+</section>
+
+<section id="v-asistencia" hidden>
+<h2>Pasar lista</h2>
+<div class="box"><div class="cols">
+<label for="aFecha">Fecha<input type="date" id="aFecha"></label>
+<label for="aTipo">Actividad<select id="aTipo"><option>Entrenamiento</option><option>Scrim</option><option>Torneo</option><option>Reunión</option></select></label>
+</div>
+<div class="meta">P presente · T tarde · F falta · J falta justificada</div></div>
+<ul id="roll"></ul>
+<h2>Resumen</h2>
+<div class="meta">Sesiones a las que asistió (presente o tarde). Las justificadas no cuentan.</div>
+<ul id="stats"></ul>
+<button class="alt" id="copy" style="margin-top:12px">Copiar resumen para WhatsApp</button>
+</section>
+
+<section id="v-partidas" hidden>
+<h2>Registrar partida</h2>
+<form id="fMatch">
+<div class="cols">
+<label for="mPara">Jugador<select id="mPara" required></select></label>
+<label for="mFecha">Fecha<input type="date" id="mFecha" required></label>
+<label for="mKills">Kills<input type="number" id="mKills" min="0" max="60" required></label>
+<label for="mDano">Daño<input type="number" id="mDano" min="0" max="30000" required></label>
+<label for="mPuesto">Puesto (1 a 12, opcional)<input type="number" id="mPuesto" min="1" max="12"></label>
+</div>
+<button>Guardar partida</button>
+</form>
+<h2>Últimas partidas</h2>
+<ul id="matches"></ul>
+</section>
+
+<section id="v-escuadra" hidden>
+<h2>Armar escuadra</h2>
+<div class="box"><div class="meta">Marca quiénes pueden jugar hoy.</div><div class="checks" id="avail"></div></div>
+<div id="alerts"></div>
+<h2>Lleva a estos</h2><ul id="squad"></ul>
+<h2>Banca</h2><ul id="bench"></ul>
+<p class="meta">Puntaje de 0 a 100 frente al resto del team: asistencia 30, kills 30, daño 25, puesto 15. Usa las últimas 10 partidas.</p>
+<button class="alt" id="recruit" style="margin-top:8px">Copiar mensaje de reclutamiento</button>
+</section>
+
+<section id="v-consejos" hidden>
+<h2>Consejos</h2>
+<form id="fRec" class="edit">
+<div class="cols">
+<label for="rPara">Para<select id="rPara"></select></label>
+<label for="rCat">Tema<select id="rCat"><option>Estrategia</option><option>Puntería</option><option>Rotaciones</option><option>Comunicación</option><option>Disciplina</option></select></label>
+</div>
+<label for="rTexto">Consejo<textarea id="rTexto" required maxlength="600"></textarea></label>
+<button>Publicar consejo</button>
+</form>
+<ul id="recs"></ul>
+</section>
+<details id="boxClave" hidden style="margin-top:32px"><summary>Soy moderador</summary>
+<form id="fClave"><label for="clave">Contraseña de moderador<input type="password" id="clave" required autocomplete="off"></label><button>Entrar como moderador</button></form></details>
+<textarea id="copyOut" hidden readonly aria-label="Texto para copiar"></textarea>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

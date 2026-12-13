@@ -1,0 +1,100 @@
+{
+  "rules": {
+    "miembros": {
+      ".read": "auth != null && (root.child('miembros/'+auth.uid+'/acceso').val() === 'jugador' || root.child('miembros/'+auth.uid+'/acceso').val() === 'mod')",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "(auth != null && root.child('miembros/'+auth.uid+'/acceso').val() === 'mod') || (auth != null && auth.uid === $uid && newData.exists() && ((!data.exists() && newData.child('acceso').val() === 'pendiente') || (data.exists() && newData.child('acceso').val() === data.child('acceso').val() && newData.child('estado').val() === data.child('estado').val()))) || (auth != null && auth.uid === $uid && data.exists() && newData.exists() && newData.child('acceso').val() === 'mod' && root.child('claves/'+auth.uid).val() === '622572')",
+        ".validate": "newData.hasChildren(['nick','rol','rango','estado','acceso'])",
+        "nick": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 30"
+        },
+        "rol": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 20"
+        },
+        "rango": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 20"
+        },
+        "estado": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 20"
+        },
+        "acceso": {
+          ".validate": "newData.val() === 'pendiente' || newData.val() === 'jugador' || newData.val() === 'mod'"
+        },
+        "ffid": {
+          ".validate": "newData.isString() && newData.val().length <= 15"
+        },
+        "nivel": {
+          ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 100"
+        },
+        "rol2": {
+          ".validate": "newData.isString() && newData.val().length <= 20"
+        },
+        "horario": {
+          ".validate": "newData.isString() && newData.val().length <= 60"
+        },
+        "$otro": {
+          ".validate": false
+        }
+      }
+    },
+    "equipo": {
+      ".read": "auth != null && (root.child('miembros/'+auth.uid+'/acceso').val() === 'jugador' || root.child('miembros/'+auth.uid+'/acceso').val() === 'mod')",
+      ".write": "auth != null && root.child('miembros/'+auth.uid+'/acceso').val() === 'mod'"
+    },
+    "asistencia": {
+      ".read": "auth != null && root.child('miembros/'+auth.uid+'/acceso').val() === 'mod'",
+      ".write": "auth != null && root.child('miembros/'+auth.uid+'/acceso').val() === 'mod'",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid && (root.child('miembros/'+auth.uid+'/acceso').val() === 'jugador' || root.child('miembros/'+auth.uid+'/acceso').val() === 'mod')"
+      }
+    },
+    "partidas": {
+      ".read": "auth != null && root.child('miembros/'+auth.uid+'/acceso').val() === 'mod'",
+      ".write": "auth != null && root.child('miembros/'+auth.uid+'/acceso').val() === 'mod'",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid && (root.child('miembros/'+auth.uid+'/acceso').val() === 'jugador' || root.child('miembros/'+auth.uid+'/acceso').val() === 'mod')",
+        "$partida": {
+          ".write": "auth != null && auth.uid === $uid && (root.child('miembros/'+auth.uid+'/acceso').val() === 'jugador' || root.child('miembros/'+auth.uid+'/acceso').val() === 'mod') && (!data.exists() || !newData.exists())",
+          ".validate": "newData.hasChildren(['uid','fecha','kills','dano']) && newData.child('uid').val() === $uid",
+          "uid": {
+            ".validate": "newData.isString() && newData.val().length <= 128"
+          },
+          "por": {
+            ".validate": "newData.isString() && newData.val().length <= 10"
+          },
+          "fecha": {
+            ".validate": "newData.isString() && newData.val().length <= 10"
+          },
+          "kills": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 60"
+          },
+          "dano": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 30000"
+          },
+          "puesto": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 12"
+          },
+          "$otro": {
+            ".validate": false
+          }
+        }
+      }
+    },
+    "consejos": {
+      ".read": "auth != null && root.child('miembros/'+auth.uid+'/acceso').val() === 'mod'",
+      ".write": "auth != null && root.child('miembros/'+auth.uid+'/acceso').val() === 'mod'",
+      "team": {
+        ".read": "auth != null && (root.child('miembros/'+auth.uid+'/acceso').val() === 'jugador' || root.child('miembros/'+auth.uid+'/acceso').val() === 'mod')"
+      },
+      "$destino": {
+        ".read": "auth != null && auth.uid === $destino && (root.child('miembros/'+auth.uid+'/acceso').val() === 'jugador' || root.child('miembros/'+auth.uid+'/acceso').val() === 'mod')"
+      }
+    },
+    "claves": {
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid && (!newData.exists() || newData.val() === '622572')"
+      }
+    }
+  }
+}
