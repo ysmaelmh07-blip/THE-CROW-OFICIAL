@@ -1,0 +1,47 @@
+THE CROW · APP (versión 7.3)
+============================
+
+QUÉ TRAE ESTE ZIP
+- index.html            la página (reemplaza la que ya tienes)
+- manifest.webmanifest  datos para instalarla como app
+- sw.js                 hace que cargue rápido y funcione sin señal
+- icons/                los íconos de la app (4 imágenes)
+
+NO se incluye el archivo de reglas de Firebase. No cambió. Nunca lo subas a GitHub (tiene la contraseña de moderador).
+
+PASO 1 · SUBIR A GITHUB (desde el navegador)
+1. Descomprime el zip en tu celular o computadora.
+2. Entra a tu repositorio THE-CROW-OFICIAL en github.com.
+3. Add file > Upload files. Arrastra: index.html, manifest.webmanifest, sw.js y la carpeta icons (con sus 4 imágenes).
+   Si tu repositorio ya tiene un index.html, GitHub lo reemplaza al subir uno con el mismo nombre.
+4. Commit changes. Espera 1 o 2 minutos a que GitHub Pages se actualice.
+5. Abre https://ysmaelmh07-blip.github.io/THE-CROW-OFICIAL/ y recarga una vez.
+
+PASO 2 · INSTALARLA COMO APP (gratis, sin APK)
+- Android: abre la página con Chrome > botón "Instalar app" (aparece en Mi ficha y abajo en la barra) o tres puntos > "Instalar app".
+- iPhone: abre con Safari > Compartir > "Agregar a pantalla de inicio".
+- Computadora: ícono de instalar en la barra de direcciones de Chrome o Edge.
+
+PASO 3 · RECORDATORIOS
+- En Actividades, después de "Voy a estar", toca "Recordarme": baja una alarma para tu calendario (1 hora y 10 minutos antes).
+- En Mi ficha toca "Activar avisos en este dispositivo" y acepta el permiso: la página te avisa 1 hora y 10 minutos antes.
+  Los avisos funcionan con la app abierta o en segundo plano. Si cierras la app por completo, el celular puede no entregarlos.
+  Por eso "Recordarme" (calendario) es la opción más segura. Los avisos con la app totalmente cerrada necesitan un servidor de pago.
+
+PASO 4 · SACAR EL APK (opcional, gratis, desde el navegador)
+1. Entra a https://www.pwabuilder.com
+2. Pega la dirección: https://ysmaelmh07-blip.github.io/THE-CROW-OFICIAL/  y toca Start.
+3. Cuando termine el análisis toca "Package for stores" > Android.
+4. Nombre: THE CROW. Package ID: por ejemplo com.thecrow.app. Deja lo demás como viene y toca Generate.
+5. Descarga el zip. Dentro viene el APK. GUARDA tambien el archivo de la llave (signing key) y su contraseña: la necesitas para actualizar la app.
+6. Pasa el APK por WhatsApp o Drive. En Android hay que permitir "instalar apps de origen desconocido" para abrirlo.
+
+OJO CON EL APK
+- Prueba el inicio de sesión con Google dentro del APK. Si Google lo bloquea, usa la versión instalada desde Chrome (Paso 2), que sí funciona igual.
+- Cuando cambies la página, NO hace falta sacar otro APK: la app muestra siempre la versión publicada en GitHub.
+
+CAMBIOS DE ESTA VERSIÓN
+- Mascota con nombre: Crowcito (asistente y bienvenida).
+- Recordatorios: calendario con alarma y avisos del dispositivo.
+- Instalable como app, carga más rápido y abre sin señal (usa los últimos datos guardados).
+- Menú lateral por secciones, avisos tipo toast, pantalla de carga, formularios y ventanas con el mismo estilo.
